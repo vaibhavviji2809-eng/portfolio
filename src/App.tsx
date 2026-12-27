@@ -1,5 +1,2 @@
-import Portfolio from "./Portfolio";
-
-export default function App() {
-  return <Portfolio />;
-}
+import AwardPortfolio from "./AwardPortfolio";
+export default function App(){return <AwardPortfolio/>}

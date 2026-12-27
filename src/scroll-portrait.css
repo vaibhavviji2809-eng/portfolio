@@ -1,0 +1,324 @@
+/* One pinned scroll story; the original hero remains the final composition. */
+.morph-track {
+  --morph-height: clamp(710px, 100svh, 1300px);
+  --morph-travel: clamp(950px, 150svh, 1630px);
+  height: calc(var(--morph-height) + var(--morph-travel));
+  position: relative;
+  overflow-anchor: none;
+  isolation: isolate;
+}
+.morph-sticky {
+  position: sticky;
+  top: 0;
+  height: var(--morph-height);
+  overflow: hidden;
+  background: #090909;
+  isolation: isolate;
+}
+.morph-sticky > .aw-hero {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  background: #090909;
+  --hero-scroll: 0;
+  --morph-photo: 0;
+  --morph-backdrop: 0;
+  --morph-photo-x: 0px;
+  --morph-first-y: 115%;
+  --morph-second-y: 115%;
+  --morph-role: 0;
+  --morph-role-y: 18px;
+  --morph-extra: 0;
+  --morph-extra-y: 18px;
+}
+.morph-sticky > .aw-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse at 68% 36%,
+    #2d2421 0%,
+    #10100f 44%,
+    #090909 83%
+  );
+  opacity: var(--morph-backdrop);
+  pointer-events: none;
+}
+.morph-sticky .hero-photo {
+  opacity: var(--morph-photo);
+  transform: translate3d(var(--morph-photo-x), 0, 0) scale(1.025);
+  transition: none;
+}
+.morph-sticky .hero-photo img {
+  opacity: 1;
+  transition: none;
+}
+.morph-sticky .photo-brackets {
+  opacity: calc(var(--morph-extra) * 0.5);
+}
+.morph-sticky .hero-coordinate {
+  opacity: calc(var(--morph-extra) * 0.24);
+}
+.morph-sticky .hero-grain {
+  opacity: calc(var(--morph-extra) * 0.13);
+}
+.morph-sticky .hero-title-aw {
+  transform: none;
+  opacity: 1;
+}
+.morph-sticky .title-mask:first-child > span {
+  transform: translate3d(0, var(--morph-first-y), 0);
+}
+.morph-sticky .title-mask:nth-child(2) > span {
+  transform: translate3d(0, var(--morph-second-y), 0);
+}
+.morph-sticky .hero-role-aw {
+  opacity: var(--morph-role);
+  transform: translateY(var(--morph-role-y));
+}
+.morph-sticky .hero-topline,
+.morph-sticky .hero-vertical {
+  opacity: var(--morph-extra);
+}
+.morph-sticky .hero-bottom-aw {
+  opacity: var(--morph-extra);
+  transform: translateY(var(--morph-extra-y));
+}
+.morph-track:not([data-controls]) .hero-bottom-right {
+  visibility: hidden;
+}
+.morph-sticky .scroll-orb svg {
+  animation: none;
+}
+.morph-sticky .scroll-orb:hover svg,
+.morph-sticky .scroll-orb:focus-visible svg {
+  animation: orb-float 1.3s ease-in-out 1;
+}
+.morph-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+.aw-page[data-morph-intro] .aw-header,
+.aw-page[data-morph-intro] .aw-scroll-progress {
+  opacity: var(--morph-header, 0);
+  transition: none;
+}
+.aw-page[data-morph-intro="active"] .aw-header,
+.aw-page[data-morph-intro="active"] .aw-scroll-progress {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* No initial flash while mounting, but no trapped scroll or hidden UI if motion or canvas is unavailable. */
+.aw-page:has(.morph-track:not([data-morph-stage]):not([data-morph-static]))
+  .aw-header,
+.aw-page:has(.morph-track:not([data-morph-stage]):not([data-morph-static]))
+  .aw-scroll-progress {
+  visibility: hidden;
+}
+.morph-track[data-morph-static] {
+  height: auto;
+}
+.morph-track[data-morph-static] .morph-sticky {
+  position: relative;
+}
+.morph-track[data-morph-static] .morph-particles {
+  display: none;
+}
+.morph-track[data-morph-static] .aw-hero {
+  --morph-photo: 1 !important;
+  --morph-backdrop: 1 !important;
+  --morph-photo-x: 0px !important;
+  --morph-first-y: 0% !important;
+  --morph-second-y: 0% !important;
+  --morph-role: 1 !important;
+  --morph-role-y: 0px !important;
+  --morph-extra: 1 !important;
+  --morph-extra-y: 0px !important;
+}
+.morph-track[data-morph-static] .hero-bottom-right {
+  visibility: visible;
+}
+@media (min-width: 780px) and (max-height: 750px) {
+  .morph-track {
+    --morph-height: clamp(660px, 100svh, 1300px);
+  }
+}
+@media (max-width: 779px) {
+  .morph-track {
+    --morph-height: clamp(660px, 100svh, 980px);
+    --morph-travel: clamp(810px, 150svh, 1450px);
+  }
+  .morph-sticky .hero-photo {
+    right: -20%;
+    opacity: calc(var(--morph-photo) * 0.86);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .morph-track {
+    height: auto;
+  }
+  .morph-sticky {
+    position: relative;
+  }
+  .morph-particles {
+    display: none !important;
+  }
+  .morph-sticky .aw-hero {
+    --morph-photo: 1 !important;
+    --morph-backdrop: 1 !important;
+    --morph-photo-x: 0px !important;
+    --morph-first-y: 0% !important;
+    --morph-second-y: 0% !important;
+    --morph-role: 1 !important;
+    --morph-role-y: 0px !important;
+    --morph-extra: 1 !important;
+    --morph-extra-y: 0px !important;
+  }
+  .morph-sticky .hero-bottom-right,
+  .aw-page .aw-header,
+  .aw-page .aw-scroll-progress {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+.morph-track {
+  --morph-height: 100svh;
+  --morph-travel: 340svh;
+}
+.morph-sticky .title-mask > span {
+  transform: none !important;
+}
+.trace,
+.intro,
+.cue {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+.trace {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #eeeae3;
+  stroke-width: 1.6;
+}
+.intro {
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(22px, 5vh, 60px) var(--aw-pad) 8vh;
+  background: linear-gradient(#090909ef, transparent);
+  opacity: var(--intro);
+  font:
+    600 15px Inter,
+    sans-serif;
+  letter-spacing: 0.05em;
+}
+.intro small,
+.cue {
+  font: 11px var(--aw-mono);
+  letter-spacing: 0.12em;
+  color: #d1cfc8;
+  text-transform: uppercase;
+}
+.intro small {
+  display: block;
+  margin-top: 7px;
+}
+.intro nav {
+  display: flex;
+  gap: 28px;
+  pointer-events: auto;
+  font:
+    500 14px Inter,
+    sans-serif;
+  letter-spacing: 0;
+}
+.intro a {
+  padding: 12px 0;
+  text-shadow: 0 1px 4px black;
+}
+
+.intro a:hover {
+  color: var(--aw-red);
+}
+.morph-track a:focus-visible {
+  outline: 2px solid var(--aw-red);
+  outline-offset: 4px;
+}
+.cue {
+  font-size: clamp(15px, 1.25vw, 19px);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  opacity: var(--cue);
+  background: linear-gradient(transparent, #090909);
+  padding-top: 9vh;
+}
+.cue:after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 5vh;
+  margin: 14px auto 0;
+  background: var(--aw-red);
+}
+.aw-page[data-morph-intro="visible"] .intro,
+[data-morph-static] :is(.intro, .cue, .trace) {
+  display: none;
+}
+[data-morph-static] .hero-photo {
+  clip-path: none !important;
+}
+[data-morph-static] .title-mask > span {
+  opacity: 1 !important;
+}
+[data-morph-static] .title-second > span {
+  -webkit-text-stroke-color: #eeeae3 !important;
+}
+@media (max-width: 779px) {
+  .trace {
+    stroke-width: 1.2;
+  }
+  .intro {
+    font-size: 12px;
+    padding-inline: 5vw;
+  }
+  .intro small {
+    font-size: 9px;
+    max-width: 165px;
+    line-height: 1.5;
+  }
+  .intro nav {
+    flex-direction: column;
+    gap: 0;
+    text-align: right;
+    font-size: 12px;
+  }
+}
+.morph-track:not([data-morph-static])
+  .title-mask:first-child
+  > span:not([style]) {
+  opacity: 0;
+}
+@media (max-height: 620px) {
+  .morph-sticky .hero-title-aw h1 {
+    font-size: min(12vw, 17svh);
+  }
+  .morph-sticky .hero-inner-aw {
+    padding-block: 68px 18px;
+  }
+  .morph-sticky .hero-description-aw p {
+    display: none;
+  }
+}

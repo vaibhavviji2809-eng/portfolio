@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/oswald": "^6.0.0",
     "framer-motion": "^12.23.12",
     "lucide-react": "^0.551.0",
     "react": "^19.1.1",
